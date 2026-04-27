@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LCPSTARTER</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #1a1a2e;
+            color: #e0e0e0;
+            font-family: 'Courier New', monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            letter-spacing: 4px;
+            color: #00d4ff;
+            text-shadow: 0 0 15px rgba(0, 212, 255, 0.5);
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 0.9rem;
+            color: #888;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+        }
+
+        .key-box {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(0, 212, 255, 0.27);
+            border-radius: 8px;
+            padding: 25px 20px;
+            margin-bottom: 20px;
+        }
+
+        .key-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #00d4ff;
+            margin-bottom: 12px;
+        }
+
+        .key-display {
+            font-size: 1.4rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: #ffffff;
+            background: #0f0f1a;
+            padding: 12px;
+            border-radius: 4px;
+            word-break: break-all;
+            margin-bottom: 15px;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .key-display.success {
+            color: #00ff88;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+        }
+
+        .key-display.fail {
+            color: #ff4444;
+            font-style: italic;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(255, 68, 68, 0.3);
+        }
+
+        .info-text {
+            font-size: 0.8rem;
+            color: #555;
+            margin-top: 20px;
+            letter-spacing: 1px;
+        }
+
+        .chance-indicator {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 15px;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+        }
+
+        .chance-yes {
+            color: #00ff88;
+        }
+
+        .chance-no {
+            color: #ff4444;
+        }
+
+        .reload-hint {
+            font-size: 0.7rem;
+            color: #444;
+            margin-top: 10px;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>LCPSTARTER</h1>
+        <p class="subtitle">КЛЮЧ ЗАПУСКА JSD2</p>
+
+        <div class="key-box">
+            <div class="key-label">ВАШ КЛЮЧ</div>
+            <div class="key-display" id="keyDisplay">ЗАГРУЗКА...</div>
+        </div>
+
+        <div class="chance-indicator">
+            <span class="chance-yes">✓ 60%</span>
+            <span class="chance-no">✗ 40%</span>
+        </div>
+
+        <p class="info-text">КЛЮЧ СУЩЕСТВУЕТ В ОДНОМ ЭКЗЕМПЛЯРЕ</p>
+        <p class="reload-hint">ДЛЯ ИЗМЕНЕНИЯ ПЕРЕЗАГРУЗИТЕ СТРАНИЦУ</p>
+    </div>
+
+    <script>
+        // Ключ в коде
+        const JSD2_KEY = "JSD2-4F7A-9B2C-1E6D-8350";
+        
+        const keyDisplay = document.getElementById('keyDisplay');
+
+        function decideKey() {
+            const random = Math.random();
+            const success = random < 0.6; // 60% шанс
+
+            if (success) {
+                // Ключ выдан — показываем его
+                keyDisplay.textContent = JSD2_KEY;
+                keyDisplay.classList.add('success');
+            } else {
+                // Ключ не выдан
+                keyDisplay.textContent = 'КЛЮЧ НЕ ВЫДАН';
+                keyDisplay.classList.add('fail');
+            }
+        }
+
+        // Решение при загрузке страницы
+        decideKey();
+    </script>
+</body>
+</html>
